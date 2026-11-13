@@ -60,7 +60,16 @@ test('/api/releases and /download proxy lawnvi/whisper with Range support and re
   assert.equal(range.status, 206);
   assert.equal(Buffer.from(await range.arrayBuffer()).toString(), '4567');
 
-  for (const bad of ['/download/dev-v0.0.60/..%2Fevil.dmg', '/download/dev-v0.0.60/other.exe', '/download/main/whisper-0.0.60.dmg']) {
+  const sig = await worker.fetch(new Request('https://whisper.127014.xyz/download/dev-v0.0.60/whisper-0.0.60-macos-arm64.dmg.sig'), {
+    fetch: async (url) => {
+      assert.equal(url, 'https://github.com/lawnvi/whisper/releases/download/dev-v0.0.60/whisper-0.0.60-macos-arm64.dmg.sig');
+      return new Response('c2ln', { status: 200 });
+    },
+  });
+  assert.equal(sig.status, 200);
+  assert.equal(await sig.text(), 'c2ln');
+
+  for (const bad of ['/download/dev-v0.0.60/..%2Fevil.dmg', '/download/dev-v0.0.60/other.exe', '/download/main/whisper-0.0.60.dmg', '/download/dev-v0.0.60/whisper-0.0.60.sig', '/download/dev-v0.0.60/whisper-0.0.60.txt.sig']) {
     const res = await worker.fetch(new Request(`https://whisper.127014.xyz${bad}`), {
       fetch: async () => assert.fail(`must not call upstream for ${bad}`),
     });

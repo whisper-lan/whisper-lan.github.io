@@ -3,7 +3,8 @@
 
 const REPO = 'lawnvi/whisper';
 const DOWNLOAD_PATH = /^\/download\/((?:dev-|release-)?v\d+\.\d+\.\d+)\/((?:whisper-[\w.-]+|app-release\.apk))$/;
-const INSTALLER_EXT = /\.(?:exe|dmg|deb|rpm|appimage|apk|ipa|ipa\.bak)$/i;
+// `.sig` is a package's signature, which the app checks before installing.
+const INSTALLER_EXT = /\.(?:exe|dmg|deb|rpm|appimage|apk|ipa|ipa\.bak)(?:\.sig)?$/i;
 const PASS_HEADERS = ['Content-Type', 'Content-Length', 'Content-Range', 'Accept-Ranges', 'ETag', 'Last-Modified'];
 
 const errorJson = (message, status, extra = {}) =>
