@@ -13,7 +13,13 @@ import { Footer } from './Closing';
 // What every page of the site shares: the language switch, theme, nav, footer,
 // the release data behind the download buttons, and the toast.
 
-export type Cta = { label: string; href: string; direct: boolean };
+export type Cta = {
+  label: string;
+  href: string;
+  direct: boolean;
+  archLabel?: string;
+  hasAlternatives?: boolean;
+};
 
 export type Site = {
   t: Messages;
@@ -59,7 +65,6 @@ async function detectArch(): Promise<Arch | null> {
 
 const useDeviceDetect = () => {
   const [deviceType, setDeviceType] = useState<PlatformType>('unknown');
-  const [isMobile, setIsMobile] = useState(false);
   const [arch, setArch] = useState<Arch | null>(null);
   useEffect(() => {
     const ua = window.navigator.userAgent.toLowerCase();
@@ -68,7 +73,6 @@ const useDeviceDetect = () => {
     else if (ua.includes('win')) setDeviceType('windows');
     else if (ua.includes('mac')) setDeviceType('mac');
     else if (ua.includes('linux')) setDeviceType('linux');
-    setIsMobile(/android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(ua));
     if (ua.includes('mac') && !/iphone|ipad|ipod/i.test(ua)) {
       let cancelled = false;
       detectArch().then((a) => !cancelled && setArch(a));
@@ -77,7 +81,7 @@ const useDeviceDetect = () => {
       };
     }
   }, []);
-  return { deviceType, isMobile, arch };
+  return { deviceType, arch };
 };
 
 export function SiteFrame({
@@ -94,7 +98,7 @@ export function SiteFrame({
   title: (t: Messages) => string;
   children: (site: Site) => ReactNode;
 }) {
-  const { deviceType, isMobile, arch } = useDeviceDetect();
+  const { deviceType, arch } = useDeviceDetect();
   const { language, setLanguage } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -141,15 +145,38 @@ export function SiteFrame({
   const home = path ? t.home : '';
   // Elsewhere the first build is the safe pick (the notes say so); a Mac
   // build for the wrong chip is not, so without the CPU none is singled out.
-  const fits = detected === 'mac' ? (arch === 'arm' ? info.macArm64.url : arch === 'x86' ? info.macX64.url : '') : detected ? (builds[detected]?.[0]?.url ?? info[detected].url) : '';
+  const fits =
+    detected === 'mac'
+      ? arch === 'arm'
+        ? info.macArm64.url
+        : arch === 'x86'
+          ? info.macX64.url
+          : ''
+      : detected === 'linux'
+        ? ''
+        : detected
+          ? (builds[detected]?.[0]?.url ?? info[detected].url)
+          : '';
   const recommended = fits || null;
-  // Browsers do not reliably expose CPU architecture or Linux distribution, so
-  // platforms with several builds scroll to the download section instead.
-  const directUrl = !isMobile && detected && info[detected].url && !builds[detected]?.length ? info[detected].url : null;
+  // Direct download whenever we know the right installer (including Apple
+  // Silicon / Intel Macs when detected, Windows, and Android ARM64); otherwise
+  // the CTA opens an inline build picker popover right under the button.
+  const directUrl = detected && detected !== 'ios' ? recommended : null;
+  const archLabel =
+    detected === 'mac'
+      ? arch === 'arm'
+        ? t.download.builds.appleSilicon
+        : arch === 'x86'
+          ? t.download.builds.intel
+          : undefined
+      : undefined;
+  const hasAlternatives = Boolean(detected && (builds[detected]?.length ?? 0) > 1);
   const cta: Cta = {
     label: detected && detected !== 'ios' ? t.hero.downloadFor.replace('{platform}', PLATFORM_LABEL[detected]) : t.hero.download,
     href: directUrl ?? `${home}#download`,
     direct: Boolean(directUrl),
+    archLabel,
+    hasAlternatives,
   };
 
   const isDark = mounted && resolvedTheme === 'dark';
@@ -195,10 +222,8 @@ export function SiteFrame({
     <div className="min-h-screen overflow-x-clip">
       <SmoothScroll />
       <Nav
-        t={t}
-        home={home}
+        site={site}
         path={path}
-        isZh={isZh}
         isDark={isDark}
         swapping={swapping}
         onToggleLanguage={switchLanguage}

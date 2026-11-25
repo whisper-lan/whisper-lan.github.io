@@ -5,6 +5,7 @@ import type { ReleaseData } from '@/lib/release';
 import { PLATFORM_LABEL } from '@/lib/downloads';
 import { FEATURES, type FeatureKey } from '@/lib/features';
 import { SiteFrame, type Site } from './site/SiteFrame';
+import { PrimaryDownloadButton } from './site/DownloadMenu';
 import { StageFrame } from './site/Chapters';
 import { FEATURE_SCENES } from './scenes/featureScenes';
 import { Steps } from './site/Download';
@@ -22,7 +23,7 @@ type Copy = Messages['features']['items'][FeatureKey];
 const tintOf = (key: FeatureKey) => FEATURES.find((f) => f.key === key)!.tint;
 
 function Hero({ site, copy, feature }: { site: Site; copy: Copy; feature: FeatureKey }) {
-  const { t, isZh, cta, onDirectDownload } = site;
+  const { t, isZh } = site;
   const reduce = useReducedMotion();
   const Scene = FEATURE_SCENES[feature];
   const [r, g, b] = tintOf(feature);
@@ -53,10 +54,7 @@ function Hero({ site, copy, feature }: { site: Site; copy: Copy; feature: Featur
             {copy.lead}
           </p>
           <div className="rise mt-7 flex flex-wrap gap-3 sm:mt-9" style={{ animationDelay: '0.3s' }}>
-            <a href={cta.href} onClick={cta.direct ? onDirectDownload : undefined} className="btn btn-primary">
-              <Icon name="download" className="h-[18px] w-[18px]" strokeWidth={2} />
-              {cta.label}
-            </a>
+            <PrimaryDownloadButton site={site} align="start" />
             <a href={`${isZh ? GITHUB.guide.zh : GITHUB.guide.en}${copy.guideAnchor}`} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
               {t.features.guide}
               <Icon name="arrowUpRight" className="h-4 w-4" />
@@ -196,7 +194,7 @@ export function FeaturePage({ feature, initialLanguage, initialRelease }: { feat
   return (
     <SiteFrame initialLanguage={initialLanguage} initialRelease={initialRelease} path={`/${entry.slug}`} title={(t) => t.features.items[feature].meta.title}>
       {(site) => {
-        const { t, isZh, cta, onDirectDownload } = site;
+        const { t, isZh } = site;
         const copy = t.features.items[feature];
         return (
           <>
@@ -206,7 +204,7 @@ export function FeaturePage({ feature, initialLanguage, initialRelease }: { feat
             <Platforms t={t} copy={copy} />
             <Faq t={t} isZh={isZh} title={t.features.faq} items={copy.faq} />
             <Others t={t} current={feature} />
-            <Finale t={t} ctaHref={cta.href} ctaLabel={cta.label} direct={cta.direct} onDirectDownload={onDirectDownload} />
+            <Finale site={site} />
           </>
         );
       }}

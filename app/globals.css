@@ -7,33 +7,35 @@
  * Neutral page, one brand gradient (the app icon's ring), one action blue.
  * ---------------------------------------------------------------------- */
 :root {
-  --bg: #fbfbfa;
-  --bg-2: #f3f3f1;
+  --bg: #fbfbfd;
+  --bg-2: #f5f5f7;
   --surface: #ffffff;
-  --surface-2: #f7f7f6;
-  --ink: #0b0d10;
-  --ink-2: #363b43;
-  --muted: #676d77;
-  --faint: #9a9fa7;
-  --title-2: #a0a5ad;
-  --hair: rgba(12, 16, 24, 0.08);
-  --hair-2: rgba(12, 16, 24, 0.14);
-  --accent: #2563eb;
-  --accent-hover: #1d4fd8;
+  --surface-2: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --muted: #6e6e73;
+  --faint: #86868b;
+  --title-2: #6e6e73;
+  --hair: rgba(0, 0, 0, 0.08);
+  --hair-2: rgba(0, 0, 0, 0.14);
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(37, 99, 235, 0.08);
-  --ok: #16a34a;
-  --ring-a: #2a8fe0;
-  --ring-b: #3bb3a4;
-  --ring-c: #8fd443;
-  --glow: 0.35;
-  --comet: #1d7fe6;
+  --accent-soft: rgba(0, 113, 227, 0.09);
+  --ok: #248a3d;
+  --ring-a: #0071e3;
+  --ring-b: #1fb8cd;
+  --ring-c: #34c759;
+  --glow: 0.34;
+  --comet: #0071e3;
   --comet-core: #ffffff;
-  --nav: rgba(251, 251, 250, 0.72);
-  --scrim: rgba(12, 14, 18, 0.16); /* the page behind an open menu */
-  --shadow-card: 0 1px 2px rgba(12, 16, 24, 0.04), 0 12px 32px -14px rgba(12, 16, 24, 0.14);
-  --shadow-float: 0 40px 90px -30px rgba(12, 16, 24, 0.32), 0 10px 28px -10px rgba(12, 16, 24, 0.12);
-  --grain-opacity: 0.035;
+  --nav: rgba(251, 251, 253, 0.78);
+  --nav-flyout: rgba(251, 251, 253, 0.985);
+  --popover-bg: rgba(255, 255, 255, 0.92);
+  --scrim: rgba(0, 0, 0, 0.18); /* the page behind an open menu */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -14px rgba(0, 0, 0, 0.12);
+  --shadow-float: 0 28px 70px -24px rgba(0, 0, 0, 0.24), 0 8px 24px -10px rgba(0, 0, 0, 0.1);
+  --grain-opacity: 0.025;
 
   /* the app's own palette, used by the product mock-ups (DESIGN.md) */
   --app-canvas: #f1f5f9;
@@ -58,29 +60,31 @@
 
 .dark {
   --bg: #000000;
-  --bg-2: #070708;
-  --surface: #0c0c0d;
-  --surface-2: #131315;
-  --ink: #f2f3f5;
-  --ink-2: #c8ccd2;
-  --muted: #8a8f98;
-  --faint: #5c616a;
-  --title-2: #6f747d;
-  --hair: rgba(255, 255, 255, 0.08);
-  --hair-2: rgba(255, 255, 255, 0.15);
-  --accent: #7ca7ff;
-  --accent-hover: #9dbdff;
-  --accent-ink: #04091a;
-  --accent-soft: rgba(124, 167, 255, 0.12);
-  --ok: #3dd68c;
-  --glow: 0.7;
-  --comet: #9fe8ff;
+  --bg-2: #0a0a0c;
+  --surface: #111113;
+  --surface-2: #1c1c1e;
+  --ink: #f5f5f7;
+  --ink-2: #d2d2d7;
+  --muted: #86868b;
+  --faint: #6e6e73;
+  --title-2: #86868b;
+  --hair: rgba(255, 255, 255, 0.09);
+  --hair-2: rgba(255, 255, 255, 0.16);
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(41, 151, 255, 0.14);
+  --ok: #30d158;
+  --glow: 0.65;
+  --comet: #5ac8fa;
   --comet-core: #ffffff;
-  --nav: rgba(0, 0, 0, 0.66);
-  --scrim: rgba(0, 0, 0, 0.55);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 40px -20px rgba(0, 0, 0, 0.8);
-  --shadow-float: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 40px 100px -30px rgba(0, 0, 0, 0.9);
-  --grain-opacity: 0.05;
+  --nav: rgba(12, 12, 14, 0.72);
+  --nav-flyout: rgba(22, 22, 24, 0.985);
+  --popover-bg: rgba(28, 28, 30, 0.94);
+  --scrim: rgba(0, 0, 0, 0.56);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+  --shadow-float: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 36px 90px -24px rgba(0, 0, 0, 0.92);
+  --grain-opacity: 0.04;
 
   --app-canvas: #050505;
   --app-surface: #0a0a0a;
@@ -109,14 +113,8 @@
   html {
     /* framer-motion measures scroll-linked targets against this element */
     position: relative;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     -webkit-text-size-adjust: 100%;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 
   body {
@@ -265,12 +263,13 @@ html.lenis body {
   }
 
   .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .btn-primary {
     background: var(--accent);
     color: var(--accent-ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 20px -8px color-mix(in srgb, var(--accent) 55%, transparent);
   }
 
   .btn-primary:hover {
@@ -280,11 +279,14 @@ html.lenis body {
   .btn-quiet {
     color: var(--ink);
     border: 1px solid var(--hair-2);
-    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+    backdrop-filter: blur(12px) saturate(1.5);
   }
 
   .btn-quiet:hover {
-    border-color: var(--ink);
+    border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+    background: var(--surface);
   }
 
   .chip {
@@ -418,6 +420,29 @@ html.lenis body {
   backdrop-filter: blur(14px) saturate(1.5);
 }
 
+/* Transparent feathered blur behind the scrolled navbar: stays visually
+   transparent to inherit the page background while keeping nav labels readable
+   over passing content. */
+.nav-feather {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 32%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 12%, transparent) 62%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+}
+
+/* Apple dark mode uses #0071e3 for filled CTA buttons (white text >= 4.5:1)
+   and #2997ff for inline links and accent glyphs (contrast >= 7:1 on black). */
+.dark .text-accent,
+.dark .group:hover .group-hover\:text-accent {
+  color: #2997ff;
+}
+
 /* hero: the ring and the type inside it share one size */
 .hero {
   /* phones: the headline sits inside the ring, the rest below it;
@@ -433,14 +458,14 @@ html.lenis body {
 
 @media (min-width: 768px) {
   .hero {
-    --hero-h1: calc(var(--stage) * 0.07);
-    --hero-lead: clamp(16px, calc(var(--stage) * 0.021), 20px);
-    --hero-copy: calc(var(--stage) * 0.7);
+    --hero-h1: clamp(46px, calc(var(--stage) * 0.062), 68px);
+    --hero-lead: clamp(16px, calc(var(--stage) * 0.019), 19px);
+    --hero-copy: clamp(480px, calc(var(--stage) * 0.72), 700px);
   }
 
   .hero:lang(en) {
-    --hero-h1: calc(var(--stage) * 0.064);
-    --hero-copy: calc(var(--stage) * 0.76);
+    --hero-h1: clamp(42px, calc(var(--stage) * 0.056), 62px);
+    --hero-copy: clamp(500px, calc(var(--stage) * 0.74), 720px);
   }
 
   .hero-stage {

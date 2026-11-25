@@ -182,7 +182,7 @@ export function SmoothScroll() {
       lerp: 0.09,
       smoothWheel: true,
       syncTouch: false,
-      anchors: { offset: -56, duration: 1.4, easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) },
+      anchors: false,
       stopInertiaOnNavigate: true,
       virtualScroll: ({ deltaY, event }) => {
         const now = performance.now();
@@ -297,15 +297,87 @@ export function SmoothScroll() {
       origin = null;
       begin();
     };
+
+    // Smooth cross-dissolve navigation for same-page hash links (#download, #faq,
+    // #security, #top): nearby targets glide briskly, while long jumps across
+    // pinned scroll stages fade out, teleport cleanly while unseen, and settle in.
+    let jumpTimer: number | undefined;
+    let settleTimer: number | undefined;
+    const onAnchorClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = (event.target as Element | null)?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const raw = anchor.getAttribute('href') || '';
+      if (!raw.includes('#')) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return;
+      const id = url.hash.slice(1);
+      const targetEl = id === 'top' ? document.body : document.getElementById(id);
+      if (!targetEl) return;
+
+      event.preventDefault();
+      release();
+      absorbing = false;
+      origin = null;
+      decided = true;
+      window.clearTimeout(wheelTimer);
+      window.clearTimeout(idleTimer);
+      window.clearTimeout(jumpTimer);
+      window.clearTimeout(settleTimer);
+
+      const targetY = id === 'top' ? 0 : Math.max(0, Math.round(targetEl.getBoundingClientRect().top + window.scrollY - 64));
+      const dist = Math.abs(targetY - window.scrollY);
+      if (url.hash !== window.location.hash) {
+        window.history.pushState(null, '', url.hash);
+      }
+
+      if (dist <= window.innerHeight * 1.15) {
+        lenis.scrollTo(targetY, {
+          duration: 0.46,
+          easing: (t) => 1 - Math.pow(1 - t, 3),
+          force: true,
+        });
+        return;
+      }
+
+      const main = document.querySelector('main') as HTMLElement | null;
+      if (!main) {
+        lenis.scrollTo(targetY, { immediate: true, force: true });
+        return;
+      }
+      main.style.transition = 'opacity 130ms cubic-bezier(0.22, 1, 0.36, 1), transform 130ms cubic-bezier(0.22, 1, 0.36, 1)';
+      main.style.opacity = '0';
+      main.style.transform = 'translateY(6px)';
+
+      jumpTimer = window.setTimeout(() => {
+        lenis.scrollTo(targetY, { immediate: true, force: true });
+        window.scrollTo(0, targetY);
+        requestAnimationFrame(() => {
+          main.style.transition = 'opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1)';
+          main.style.opacity = '1';
+          main.style.transform = 'none';
+          settleTimer = window.setTimeout(() => {
+            main.style.transition = '';
+            main.style.opacity = '';
+            main.style.transform = '';
+          }, 260);
+        });
+      }, 135);
+    };
+
     window.addEventListener('keydown', onInput);
     window.addEventListener('pointerdown', onInput);
+    document.addEventListener('click', onAnchorClick);
 
     return () => {
       unsubscribe();
       window.clearTimeout(wheelTimer);
       window.clearTimeout(idleTimer);
+      window.clearTimeout(jumpTimer);
+      window.clearTimeout(settleTimer);
       window.removeEventListener('keydown', onInput);
       window.removeEventListener('pointerdown', onInput);
+      document.removeEventListener('click', onAnchorClick);
       lenis.destroy();
     };
   }, [reduce]);

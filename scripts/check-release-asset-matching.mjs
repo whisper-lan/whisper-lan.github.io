@@ -21,8 +21,13 @@ assert.match(page, /app-release\.apk/);
 assert.match(page, /suffixes\s*\.map/);
 assert.doesNotMatch(page, /android:\s*\['android-arm64-v8a\.apk/);
 
+const downloadMenu = readFileSync(new URL('../app/components/site/DownloadMenu.tsx', import.meta.url), 'utf8');
+
 assert.match(downloads, /mac:\s*buildOptions\(/);
 assert.match(downloads, /android:\s*buildOptions\(/);
 assert.match(downloads, /linux:\s*buildOptions\(/);
-// Platforms with several builds go to the download section instead of guessing.
-assert.match(siteFrame, /!builds\[detected\]\?\.length/);
+// Platforms whose package cannot be safely guessed (Mac without arch, Linux)
+// never auto-pick a wrong build and instead present explicit inline build links.
+assert.match(siteFrame, /detected === 'linux'\s*\?\s*''/);
+assert.match(siteFrame, /arch === 'arm'\s*\?\s*info\.macArm64\.url/);
+assert.match(downloadMenu, /AlternateBuildLinks/);
