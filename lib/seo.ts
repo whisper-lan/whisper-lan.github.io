@@ -50,7 +50,10 @@ const baseMetadata: Metadata = {
   creator: 'lawnvi',
   formatDetection: { email: false, address: false, telephone: false },
   manifest: '/manifest.json',
-  verification: { google: 'gJ0X0mz1HEMkXhsmp1a7cDFbbS88lOGI2RcLJVxDIuo' },
+  verification: {
+    google: 'gJ0X0mz1HEMkXhsmp1a7cDFbbS88lOGI2RcLJVxDIuo',
+    other: { 'msvalidate.01': '271E55F6DA33A742E236275D2C50D03C' },
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '16x16', type: 'image/x-icon' },

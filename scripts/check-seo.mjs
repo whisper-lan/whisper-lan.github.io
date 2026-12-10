@@ -63,6 +63,11 @@ for (const h of [rootHead, read('out/en.html').split('</head>')[0], read('out/zh
     ['gJ0X0mz1HEMkXhsmp1a7cDFbbS88lOGI2RcLJVxDIuo'],
     'missing google-site-verification meta tag in <head>',
   );
+  assert.deepEqual(
+    attr(h, /<meta name="msvalidate\.01" content="([^"]+)"/g),
+    ['271E55F6DA33A742E236275D2C50D03C'],
+    'missing msvalidate.01 meta tag in <head>',
+  );
 }
 for (const iconHref of attr(rootHead, /<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)) {
   const iconPath = new URL(iconHref, base).pathname;
