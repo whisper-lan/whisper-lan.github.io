@@ -60,8 +60,9 @@ function FaqMore({ t, isZh, className }: { t: Messages; isZh: boolean; className
   );
 }
 
-// The page ends where the brand begins: a wide ring closes in around the
-// wordmark and settles into the app icon — the opening shot in reverse.
+// The page ends where the brand begins: a wide ring closes in and settles into
+// the app icon — the opening shot in reverse. The icon is the app's own, built by
+// script/build_app_icon.py in the app's repository.
 function LiveIcon() {
   const reduce = useReducedMotion();
   const id = useId().replace(/:/g, '');
@@ -69,7 +70,7 @@ function LiveIcon() {
   const p = useScrollProgress(ref, ['start 1', 'center 0.55']);
   const scale = useTransform(p, [0, 1], [2.6, 1]);
   const ringOpacity = useTransform(p, [0, 0.35], [0, 1]);
-  const wordOpacity = useTransform(p, [0.55, 1], [0, 1]);
+  const iconOpacity = useTransform(p, [0.5, 0.95], [0, 1]);
   const svgClass = 'absolute inset-0 h-full w-full overflow-visible';
   const gradient = (gid: string) => (
     <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="-120" y1="-140" x2="120" y2="140">
@@ -106,10 +107,12 @@ function LiveIcon() {
           <defs>{gradient(`fi-${id}`)}</defs>
           <circle r="140" fill="none" stroke={`url(#fi-${id})`} strokeWidth="2.4" />
         </svg>
+        {/* The icon's ring has 436/512 of its plate's half width: at this size it lands on the line above. */}
+        <motion.div
+          className="absolute -inset-[1.37%] bg-[url(/app-icon-light.webp)] bg-contain drop-shadow-[0_14px_30px_rgba(0,0,0,0.12)] dark:bg-[url(/app-icon-dark.webp)]"
+          style={{ opacity: reduce ? 1 : iconOpacity }}
+        />
       </motion.div>
-      <motion.span className="absolute inset-0 grid place-items-center text-[clamp(34px,9vw,46px)] font-light tracking-[0.06em] text-faint" style={reduce ? { opacity: 1 } : { opacity: wordOpacity }}>
-        whisper
-      </motion.span>
     </motion.div>
   );
 }
